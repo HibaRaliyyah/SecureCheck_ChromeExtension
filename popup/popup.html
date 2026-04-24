@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Security Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+      <span>SecureCheck</span>
+    </div>
+    <button id="refresh-btn" class="icon-btn" title="Re-analyze">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Loading State -->
+  <div id="loading-state" class="loading-state">
+    <div class="spinner"></div>
+    <p>Analyzing website security…</p>
+  </div>
+
+  <!-- Error State -->
+  <div id="error-state" class="error-state hidden">
+    <div class="error-icon">⚠️</div>
+    <p id="error-message">Unable to analyze this page.</p>
+    <small>Try refreshing the page or this extension.</small>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content" class="main-content hidden">
+
+    <!-- Site URL -->
+    <div class="site-info">
+      <div class="site-favicon" id="site-favicon"></div>
+      <div class="site-url-text">
+        <span class="site-url" id="site-url"></span>
+        <span class="site-title" id="site-title"></span>
+      </div>
+    </div>
+
+    <!-- Security Badge -->
+    <div class="security-badge-container">
+      <div class="score-ring-wrapper">
+        <svg class="score-ring" viewBox="0 0 120 120" width="120" height="120">
+          <circle class="ring-bg" cx="60" cy="60" r="50" />
+          <circle class="ring-fill" id="score-ring-fill" cx="60" cy="60" r="50"
+            stroke-dasharray="314"
+            stroke-dashoffset="314"
+          />
+        </svg>
+        <div class="score-inner">
+          <span class="score-number" id="score-number">0</span>
+          <span class="score-label">/100</span>
+        </div>
+      </div>
+
+      <div class="level-info">
+        <div class="level-badge" id="level-badge">
+          <span class="level-icon" id="level-icon"></span>
+          <span class="level-text" id="level-text"></span>
+        </div>
+        <p class="level-description" id="level-description"></p>
+
+        <div class="meta-chips">
+          <div class="chip" id="chip-https">
+            <span class="chip-dot"></span>
+            <span id="chip-https-text">HTTPS</span>
+          </div>
+          <div class="chip" id="chip-trackers">
+            <span class="chip-dot"></span>
+            <span id="chip-trackers-text">Trackers</span>
+          </div>
+          <div class="chip" id="chip-domain">
+            <span class="chip-dot"></span>
+            <span id="chip-domain-text">Domain</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="section-title">
+      <span>Security Details</span>
+    </div>
+
+    <!-- Reasons List -->
+    <ul class="reasons-list" id="reasons-list"></ul>
+
+    <!-- Extra Details Grid -->
+    <div class="section-title">
+      <span>Technical Info</span>
+    </div>
+    <div class="details-grid" id="details-grid"></div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>Website Security Analyzer</span>
+    <span id="scan-time"></span>
+  </footer>
+
+  <script src="../utils/analyzer.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
